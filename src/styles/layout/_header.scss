@@ -1,0 +1,45 @@
+@use '../utils/variables';
+@use '../utils/mixins'as mixins;
+
+.header {
+    padding: 20px 10px;
+    width: 100%;
+
+    &__wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        width: 120px;
+        height: auto;
+    }
+
+    &__nav {
+        display: flex;
+        gap: 20px;
+    }
+
+    &__link {
+        text-decoration: none;
+        color: #000;
+        font-weight: 500;
+
+        &.active {
+            text-decoration: underline;
+        }
+    }
+
+    .page-container {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+}
+
+@include mixins.respond-to(sm) {}
+
+@include mixins.respond-to(md) {}

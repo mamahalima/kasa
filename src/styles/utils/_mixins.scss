@@ -1,0 +1,21 @@
+@use '../utils/variables';
+
+@mixin respond-to($breakpoint) {
+    @if $breakpoint==sm {
+        @media (min-width: variables.$breakpoint-sm) {
+            @content;
+        }
+    }
+
+    @if $breakpoint==md {
+        @media (min-width: variables.$breakpoint-md) {
+            @content;
+        }
+    }
+
+    @if $breakpoint==lg {
+        @media (min-width: variables.$breakpoint-lg) {
+            @content;
+        }
+    }
+}

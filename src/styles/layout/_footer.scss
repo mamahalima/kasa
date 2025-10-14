@@ -1,0 +1,58 @@
+@use '../utils/variables';
+@use '../utils/mixins'as mixins;
+
+.footer {
+    width: 100%;
+    background-color: #000000;
+    padding: 3rem 0;
+    display: flex;
+    justify-content: center;
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: white;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    &__logo {
+        width: 100px;
+        height: auto;
+        color: white;
+    }
+
+    &__text {
+        color: white;
+        font-size: 14px;
+        padding-top: 0.3rem;
+        white-space: normal;
+        max-width: 120px;
+    }
+}
+
+
+@include mixins.respond-to(sm) {
+
+    .footer {
+        &__text {
+            font-size: 17px;
+            white-space: nowrap;
+            max-width: none;
+        }
+    }
+
+
+}
+
+@include mixins.respond-to(md) {
+    .footer {
+        &__text {
+            font-size: 22px;
+            white-space: nowrap;
+            max-width: none;
+            margin: 0;
+        }
+    }
+}

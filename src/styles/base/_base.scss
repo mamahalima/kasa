@@ -1,0 +1,27 @@
+@use '../utils/variables';
+@use '../utils/mixins'as mixins;
+
+body {
+    font-family: variables.$font-main;
+    color: variables.$color-black;
+    background-color: variables.$color-white;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    @include mixins.respond-to(sm) {
+        font-size: 17px;
+    }
+
+    @include mixins.respond-to(md) {
+        font-size: 18px;
+    }
+}
+
+.page-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px;
+    padding-bottom: 0;
+}

@@ -1,0 +1,109 @@
+@use '../utils/variables';
+@use '../utils/mixins'as mixins;
+
+.slides {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.slides__image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out;
+    padding: 0 16px;
+    border-radius: 1.7rem;
+}
+
+.slides__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 2;
+    padding: 0 2rem;
+
+}
+
+.slides__arrow.left {
+    left: 0;
+}
+
+.slides__arrow.right {
+    right: 0;
+}
+
+.slides__counter {
+    position: absolute;
+    bottom: 1rem;
+    right: 45%;
+    color: white;
+    font-size: 1rem;
+    padding: 0.3rem 0.6rem;
+    display: none;
+}
+
+@include mixins.respond-to(sm) {
+    .slides__image {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        transition: opacity 0.5s ease-in-out;
+        padding: 0 16px 0 16px;
+        border-radius: 1.8rem;
+    }
+
+    .slides__counter {
+        position: absolute;
+        bottom: 1rem;
+        right: 45%;
+        color: white;
+        font-size: 1rem;
+        padding: 0.3rem 0.6rem;
+        display: flex;
+    }
+
+    .slides__arrow img {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@include mixins.respond-to(md) {
+    .slides {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .slides__image {
+        width: 100%;
+        height: 480px;
+        object-fit: cover;
+        transition: opacity 0.5s ease-in-out;
+        padding: 0 16px 0 16px;
+        border-radius: 1.9rem;
+    }
+
+    .slides__counter {
+        position: absolute;
+        bottom: 1rem;
+        right: 45%;
+        color: white;
+        font-size: 1rem;
+        padding: 0.3rem 0.6rem;
+        display: flex;
+    }
+
+    .slides__arrow img {
+        width: 40px;
+        height: 40px;
+    }
+
+
+    @include mixins.respond-to(lg) {}
+}
